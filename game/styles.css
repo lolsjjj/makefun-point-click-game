@@ -1,0 +1,210 @@
+/* The Lighthouse Keeper's Last Light — the whole look of the game.
+   Warm lamplight against a storm-blue night; every hotspot answers
+   at once with a gold glow and a pointer cursor. */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: #0c1220;
+  color: #f3e9d2;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+#game {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 14px 14px;
+}
+
+#titlebar {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  padding: 2px 4px 8px;
+  border-bottom: 1px solid #3a2f1d;
+}
+
+#titlebar h1 {
+  margin: 0;
+  font-size: 26px;
+  letter-spacing: 0.5px;
+  color: #ffd98a;
+  text-shadow: 0 2px 8px rgba(255, 190, 80, 0.25);
+}
+
+#objective {
+  margin: 0;
+  font-size: 14px;
+  font-style: italic;
+  color: #b9c4d6;
+}
+
+/* --- The painted scene --- */
+
+#scene {
+  margin-top: 10px;
+  border: 3px solid #4a3a22;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #16213a;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+}
+
+#stage { display: block; width: 100%; height: auto; }
+
+/* Hotspots: invisible shapes that look usable — a dashed gold outline
+   that pulses gently, a label chip, and a pointer cursor. */
+.hotspot { cursor: pointer; }
+.hotspot .halo {
+  fill: rgba(255, 214, 120, 0.10);
+  stroke: #ffd678;
+  stroke-width: 2.5;
+  stroke-dasharray: 9 6;
+  animation: halo-pulse 2.4s ease-in-out infinite;
+}
+.hotspot:hover .halo, .hotspot:focus .halo { fill: rgba(255, 214, 120, 0.28); }
+.hotspot .tag {
+  font-family: Georgia, serif;
+  font-size: 17px;
+  font-weight: bold;
+  fill: #ffe9b0;
+  paint-order: stroke;
+  stroke: #241a08;
+  stroke-width: 4px;
+  pointer-events: none;
+}
+.hotspot .tag-bg { fill: rgba(20, 14, 4, 0.72); stroke: #ffd678; stroke-width: 1; }
+
+@keyframes halo-pulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+@keyframes flame-flicker {
+  0%, 100% { transform: scaleY(1) scaleX(1); }
+  30% { transform: scaleY(1.12) scaleX(0.94); }
+  60% { transform: scaleY(0.92) scaleX(1.06); }
+}
+.flame { transform-origin: center; transform-box: fill-box; animation: flame-flicker 0.9s ease-in-out infinite; }
+
+@keyframes rain-fall {
+  from { transform: translateY(-14px); }
+  to { transform: translateY(14px); }
+}
+.rain line { animation: rain-fall 0.7s linear infinite; }
+
+/* --- Dialogue line --- */
+
+#dialogue {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin-top: 10px;
+  padding: 12px 16px;
+  background: #1a1408;
+  border: 1px solid #4a3a22;
+  border-radius: 8px;
+  min-height: 64px;
+}
+
+#speaker {
+  flex: 0 0 auto;
+  padding-top: 2px;
+  font-size: 13px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #ffd98a;
+}
+
+#line { margin: 0; font-size: 18px; line-height: 1.45; }
+
+/* --- Inventory strip --- */
+
+#inventory {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+  padding: 10px 14px;
+  background: #141a2c;
+  border: 1px solid #33415e;
+  border-radius: 8px;
+}
+
+#inventory-label {
+  font-size: 13px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #9fb4d8;
+}
+
+#slots { display: flex; gap: 10px; }
+
+.slot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 150px;
+  padding: 6px 10px;
+  background: #0e1424;
+  border: 2px solid #3a4a6b;
+  border-radius: 8px;
+  cursor: pointer;
+  color: #f3e9d2;
+  font-family: Georgia, serif;
+  font-size: 15px;
+}
+.slot:hover { border-color: #ffd678; }
+.slot.selected {
+  border-color: #ffd678;
+  background: #2b2210;
+  box-shadow: 0 0 0 2px rgba(255, 214, 120, 0.45), 0 0 14px rgba(255, 214, 120, 0.35);
+}
+.slot svg { flex: 0 0 auto; }
+.slot .empty { color: #5c6b8a; font-style: italic; }
+
+#hint { margin-left: auto; font-size: 13px; font-style: italic; color: #8fa0bd; }
+
+/* --- Win state --- */
+
+#win {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(6, 10, 20, 0.72);
+}
+#win[hidden] { display: none; }
+
+#win-card {
+  max-width: 520px;
+  padding: 28px 32px;
+  text-align: center;
+  background: #1a1408;
+  border: 2px solid #ffd678;
+  border-radius: 12px;
+  box-shadow: 0 0 60px rgba(255, 200, 90, 0.35);
+}
+#win-card h2 { margin: 0 0 10px; color: #ffd98a; font-size: 28px; }
+#win-card p { margin: 0 0 18px; font-size: 17px; line-height: 1.5; }
+
+#again {
+  padding: 10px 22px;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  font-weight: bold;
+  color: #241a08;
+  background: #ffd678;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+#again:hover { background: #ffe1a0; }
+
+/* Read aloud, never shown: the status line screen readers announce. */
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
